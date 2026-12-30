@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#090b12" />
+  <meta name="description" content="Surya Toon AI Studio — turn a story into a cinematic 3D cartoon horror storyboard." />
+  <title>Surya Toon AI Studio</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="ambient ambient-a"></div><div class="ambient ambient-b"></div>
+  <header class="topbar">
+    <a class="brand" href="#home" aria-label="Surya Toon AI Studio home">
+      <span class="brand-mark">ST</span><span><b>SURYA TOON</b><small>AI STUDIO</small></span>
+    </a>
+    <nav><a href="#studio">Studio</a><a href="#how">How it works</a><a href="#about">About</a></nav>
+    <span class="free-pill"><i></i> FREE STARTER</span>
+  </header>
+
+  <main id="home">
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow"><span>✦</span> YOUR STORY. YOUR CINEMA.</div>
+        <h1> डरावनी कहानी से<br/><em>cinematic storyboard</em><br/>तक — एक ही जगह।</h1>
+        <p>अपनी कहानी लिखो और उसे scene-by-scene 3D cartoon horror image prompts, video prompts और Hindi voiceover में बदलो।</p>
+        <a class="primary-link" href="#studio">स्टूडियो शुरू करो <span>↘</span></a>
+        <div class="hero-stats"><span><b>9:16</b><small>Shorts / Reels</small></span><span><b>3D</b><small>Cartoon horror</small></span><span><b>₹0</b><small>Starter project</small></span></div>
+      </div>
+      <div class="hero-art" aria-label="Decorative haunted forest illustration">
+        <div class="moon"></div><div class="hill hill-back"></div><div class="hill hill-front"></div>
+        <div class="tree tree-one">♠</div><div class="tree tree-two">♠</div><div class="cabin"><span></span><i></i></div>
+        <div class="fog fog-one"></div><div class="fog fog-two"></div>
+        <div class="art-label"><span class="pulse"></span> STORY WORLD / 001 <b>THE UNKNOWN</b></div>
+      </div>
+    </section>
+
+    <section class="studio section" id="studio">
+      <div class="section-heading"><div><div class="eyebrow">01 / STORY WORKSPACE</div><h2>अपनी कहानी बनाओ</h2></div><span class="autosave">● LOCAL AUTOSAVE</span></div>
+      <div class="workspace">
+        <div class="editor-panel panel">
+          <label for="story">कहानी या कहानी का आइडिया</label>
+          <textarea id="story" rows="7" placeholder="जैसे: आधी रात को अजीत सुनसान गाँव की सड़क से घर लौट रहा था। पुराने कुएँ के पास उसे किसी बच्चे के रोने की आवाज़ सुनाई दी..."></textarea>
+          <div class="field-row">
+            <div class="field"><label for="duration">वीडियो की लंबाई</label><select id="duration"><option value="30">30 सेकंड</option><option value="55" selected>55 सेकंड</option><option value="60">60 सेकंड</option><option value="90">90 सेकंड</option></select></div>
+            <div class="field"><label for="mood">हॉरर स्टाइल</label><select id="mood"><option value="haunted village">Haunted village</option><option value="ghost encounter">Ghost encounter</option><option value="haunted temple">Haunted temple</option><option value="psychological horror">Psychological horror</option><option value="folk horror">Indian folk horror</option></select></div>
+          </div>
+          <div class="field-row">
+            <div class="field"><label for="character">मुख्य किरदार</label><input id="character" value="Ajeet, 22-year-old Indian man, blue shirt" /></div>
+            <div class="field"><label for="language">Voiceover भाषा</label><select id="language"><option value="Hindi">हिंदी</option><option value="Hinglish">Hinglish</option><option value="English">English</option></select></div>
+          </div>
+          <div class="button-row"><button id="generate" class="button-primary">✦ Generate storyboard</button><button id="sample" class="button-secondary">Sample story</button></div>
+          <p class="fine-print">यह starter version आपके ब्राउज़र में prompts बनाता है। असली AI image/video generation के लिए अलग API या AI tool जोड़ना होगा।</p>
+        </div>
+        <aside class="side-panel panel">
+          <div class="side-title"><span class="mini-icon">✧</span><div><b>PROJECT SETTINGS</b><small>Output configuration</small></div></div>
+          <div class="setting"><span>Aspect ratio</span><b>9:16 Vertical</b></div>
+          <div class="setting"><span>Resolution target</span><b>1080 × 1920</b></div>
+          <div class="setting"><span>Frame rate</span><b>30 FPS</b></div>
+          <div class="setting"><span>Visual direction</span><b>Premium 3D cartoon</b></div>
+          <div class="setting"><span>Lighting</span><b>Cinematic / volumetric</b></div>
+          <div class="side-note"><span>✦</span><p><b>Character consistency</b><br/>हर scene prompt में मुख्य किरदार का वही description शामिल होगा।</p></div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="results section" id="results" hidden>
+      <div class="section-heading"><div><div class="eyebrow">02 / YOUR STORYBOARD</div><h2>तुम्हारे scenes तैयार हैं</h2></div><div class="result-actions"><button id="copyAll" class="button-secondary">Copy all prompts</button><button id="download" class="button-primary">↓ Download project</button></div></div>
+      <div class="result-summary" id="summary"></div>
+      <div id="sceneList" class="scene-list"></div>
+    </section>
+
+    <section class="how section" id="how">
+      <div class="eyebrow">03 / SIMPLE WORKFLOW</div><h2>तीन steps में शुरुआत</h2>
+      <div class="steps"><article class="step-card"><span>01</span><div class="step-icon">✎</div><h3>Story लिखो</h3><p>अपनी हिंदी कहानी या छोटा सा आइडिया डालो।</p></article><article class="step-card"><span>02</span><div class="step-icon">▧</div><h3>Scenes बनाओ</h3><p>हर scene के लिए image और animation prompt पाओ।</p></article><article class="step-card"><span>03</span><div class="step-icon">▶</div><h3>AI tool में बनाओ</h3><p>Prompts को अपने चुने हुए image/video tool में इस्तेमाल करो।</p></article></div>
+    </section>
+
+    <section class="notice section" id="about"><div class="notice-icon">i</div><div><b>Starter build — transparent limits</b><p>यह public static website है: इसमें login, cloud database, payment या AI video API अभी शामिल नहीं है। किसी भी visitor का input server पर नहीं भेजा जाता; project browser में ही रहता है। AI generation और public user accounts जोड़ने से पहले secure backend, rate limits, privacy policy और provider API terms सेट करना जरूरी होगा।</p></div></section>
+  </main>
+  <footer><a class="brand" href="#home"><span class="brand-mark">ST</span><span><b>SURYA TOON</b><small>AI STUDIO</small></span></a><span>Made for storytellers · © <span id="year"></span> Surya Toon</span></footer>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
